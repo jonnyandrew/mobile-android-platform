@@ -1,0 +1,27 @@
+---
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    commit-message:
+      prefix: "ci"
+
+  - package-ecosystem: "gradle"
+    directory: "/build-logic/"
+    commit-message:
+      prefix: "build"
+
+  - package-ecosystem: "gradle"
+    directory: "/konsist-test/"
+    commit-message:
+      prefix: "build"
+
+  - package-ecosystem: "gradle"
+    directory: "/test-wrapper/"
+    commit-message:
+      prefix: "build"
+
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    commit-message:
+      prefix: "build"
