@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+# Runs the same Gradle command in the root build and in every build it includes
+
+set -o errexit
+set -o nounset
+set -o pipefail
+
+# Check this file
+shellcheck "$(realpath "$0")"
+
+if [[ $# -eq 0 ]]; then
+  echo "Usage: $(basename "$0") <gradlew arguments>" >&2
+  exit 1
+fi
+
+root_build="$(realpath "$(dirname "$0")")"
+included_builds="$(./gradlew --quiet includedBuildDirs)"
+
+build_directories=("${root_build}")
+while IFS= read -r line; do
+  build_directories+=("${line}")
+done <<<"${included_builds}"
+
+for directory in "${build_directories[@]}"; do
+  relative_directory="${directory#"${root_build}"}" # /abs/root/libs/a -> /libs/a
+  relative_directory="${relative_directory#/}" # /libs/a -> libs/a
+  relative_directory="${relative_directory:-.}" # (empty root) -> .
+
+  echo "==> ${relative_directory}: ./gradlew $*"
+  (cd "${directory}" && ./gradlew "$@")
+done

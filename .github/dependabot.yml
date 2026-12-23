@@ -12,7 +12,7 @@ updates:
       prefix: "build"
 
   - package-ecosystem: "gradle"
-    directory: "/konsist-test/"
+    directory: "/platform-konsist-test/"
     commit-message:
       prefix: "build"
 
