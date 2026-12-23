@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         library:
-          - konsist-test
+          - platform-konsist-test
 
     steps:
       - name: Checkout codebase

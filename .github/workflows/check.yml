@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         library:
-          - konsist-test
+          - platform-konsist-test
 
     steps:
       - name: Checkout codebase
@@ -37,3 +37,4 @@ jobs:
         with:
           sonar_token: ${{ secrets.SONAR_PROJECT_SCANNING_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          working-directory: ./libraries/${{ matrix.library }}

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+read -p "Gradle version: " version
+
+echo ""
+echo "SHA-256 checksums available at:"
+echo "https://gradle.org/release-checksums/"
+echo ""
+
+read -p "SHA-256 hash: " sha
+
+./gradlew-all wrapper --gradle-version="$version" --gradle-distribution-sha256-sum="$sha" &&
+  ./gradlew-all wrapper
