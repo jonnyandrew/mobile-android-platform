@@ -15,7 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         library:
-          - platform-konsist-test
+          - name: platform-konsist-test
+            is-android: false
 
     steps:
       - name: Checkout codebase
@@ -25,9 +26,10 @@ jobs:
           submodules: 'true'
           fetch-depth: 0
 
-      - name: Deploy
+      - name: Deploy ${{ matrix.library.name }}
         uses: ./mobile-android-pipelines
         with:
           sonar_token: ${{ secrets.SONAR_PROJECT_SCANNING_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          WORKING_DIRECTORY: ${{ matrix.library }}
+          WORKING_DIRECTORY: ${{ matrix.library.name }}
+          IS_ANDROID: ${{ matrix.library.is-android }}
