@@ -16,7 +16,7 @@ jobs:
       matrix:
         library:
           - name: platform-konsist-test
-            is-android: false
+            project-type: kotlin
 
     steps:
       - name: Checkout codebase
@@ -32,4 +32,4 @@ jobs:
           sonar_token: ${{ secrets.SONAR_PROJECT_SCANNING_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           WORKING_DIRECTORY: ${{ matrix.library.name }}
-          IS_ANDROID: ${{ matrix.library.is-android }}
+          PROJECT_TYPE: ${{ matrix.library.project-type }}
