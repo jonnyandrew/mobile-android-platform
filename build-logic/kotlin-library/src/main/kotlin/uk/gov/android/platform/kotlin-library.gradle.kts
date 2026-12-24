@@ -14,6 +14,7 @@ listOf(
     "uk.gov.pipelines.kotlin-lib-config",
     "uk.gov.pipelines.ktlint-config",
     "uk.gov.pipelines.detekt-config",
+    "uk.gov.pipelines.vale-config",
 ).forEach {
     project.plugins.apply(it)
 }
