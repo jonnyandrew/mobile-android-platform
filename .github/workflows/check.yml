@@ -1,0 +1,42 @@
+name: Check
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
+      - synchronize
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        library:
+          - name: platform-konsist-test
+            project-type: kotlin
+
+    steps:
+      - name: Checkout codebase
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: 'true'
+          submodules: 'true'
+          fetch-depth: 0
+
+      - name: Check ${{ matrix.library.name }} 
+        uses: ./mobile-android-pipelines
+        with:
+          sonar_token: ${{ secrets.SONAR_PROJECT_SCANNING_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          WORKING_DIRECTORY: ${{ matrix.library.name }}
+          PROJECT_TYPE: ${{ matrix.library.project-type }}

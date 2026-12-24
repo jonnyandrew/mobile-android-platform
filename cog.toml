@@ -1,0 +1,13 @@
+disable_bump_commit = true
+ignore_merge_commits = true
+tag_prefix = "v"
+
+[changelog]
+template = "remote"
+remote = "github.com"
+repository = "mobile-android-platform"
+owner = "govuk-one-login"
+
+[commit_types]
+chore = { changelog_title = "Chore", bump_patch = true }
+build = { changelog_title = "Build", bump_patch = true }
