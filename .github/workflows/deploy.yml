@@ -30,3 +30,4 @@ jobs:
         with:
           sonar_token: ${{ secrets.SONAR_PROJECT_SCANNING_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          WORKING_DIRECTORY: ${{ matrix.library }}
